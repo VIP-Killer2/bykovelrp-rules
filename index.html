@@ -676,10 +676,20 @@ body::after {
   background-size: 145% 145%;
   animation: rulesAurora 26s ease-in-out infinite alternate;
 }
-body > :not(.aurora-live-bg):not(.city-live-backdrop) {
+body > :not(.aurora-live-bg):not(.city-live-backdrop):not(#landing) {
   position: relative;
   z-index: 1;
 }
+/* The language chooser must remain a viewport overlay, not join the document flow. */
+body > #landing {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body > #landing.hidden { display: none !important; }
 @keyframes rulesAurora {
   0% {
     transform: translate3d(-2%, -1%, 0) rotate(-3deg) scale(1);
@@ -743,9 +753,21 @@ body > :not(.aurora-live-bg):not(.city-live-backdrop) {
 /* Снігові шапки на кнопках і легкі заметілі поверх інтерфейсу */
 .snowlayer{z-index:40!important}
 .btn,.section-card,.lang-choice,.tabs button,.point-link,.actions button{position:relative;overflow:visible}
-.btn::after,.section-card::after,.lang-choice::after,.tabs button::after,.point-link::after,.actions button::after{content:"";position:absolute;left:7px;right:7px;top:0;height:7px;border-radius:100% 100% 45% 45%;background:linear-gradient(180deg,#fff 0%,#e8f8ff 65%,rgba(220,245,255,.25) 100%);box-shadow:0 2px 5px rgba(210,242,255,.28);pointer-events:none;opacity:.88}
-.section-card::after{left:12px;right:12px;height:9px;top:0}
-.lang-choice::after{height:8px;top:0}
+.btn::after,.section-card::after,.lang-choice::after,.tabs button::after,.point-link::after,.actions button::after{
+  content:"";position:absolute;left:8px;right:8px;top:-1px;height:10px;pointer-events:none;opacity:.9;
+  background:
+    radial-gradient(ellipse at 9% 85%,#fff 0 4px,transparent 5px),
+    radial-gradient(ellipse at 24% 60%,#f8fdff 0 5px,transparent 6px),
+    radial-gradient(ellipse at 43% 82%,#fff 0 4px,transparent 5px),
+    radial-gradient(ellipse at 66% 58%,#f5fcff 0 5px,transparent 6px),
+    radial-gradient(ellipse at 87% 78%,#fff 0 4px,transparent 5px),
+    linear-gradient(180deg,rgba(255,255,255,.95),rgba(226,246,255,.82) 62%,rgba(226,246,255,0) 100%);
+  border-radius:55% 45% 48% 52%;filter:drop-shadow(0 2px 2px rgba(205,239,255,.25));
+}
+.section-card::after{left:13px;right:13px;height:12px;top:-1px}
+.lang-choice::after{left:13px;right:13px;height:12px}
+.tabs button::after,.point-link::after,.actions button::after{height:6px;left:6px;right:6px;opacity:.65}
+@media(max-width:560px){.landing{padding:18px}.landing-box{max-width:440px}}
 
 </style>
 
