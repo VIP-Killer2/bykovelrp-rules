@@ -714,7 +714,22 @@ body > :not(.aurora-live-bg) {
   body::before, body::after {
     animation: none !important;
   }
-}</style>
+}
+/* BUKOVEL RP — clearer legal article cards */
+.rule-card{position:relative;overflow:hidden;padding:22px 23px 20px;border:1px solid rgba(151,218,255,.25);border-radius:20px;background:linear-gradient(145deg,rgba(17,55,91,.94),rgba(7,29,55,.94));box-shadow:0 12px 32px rgba(0,0,0,.2);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.rule-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#8deaff,#4e9fff,#b8eaff);opacity:.85}
+.rule-card:hover{transform:translateY(-3px);border-color:rgba(151,230,255,.62);box-shadow:0 18px 38px rgba(0,0,0,.3),0 0 22px rgba(76,190,255,.1)}
+.rtitle{gap:12px;align-items:flex-start}
+.rule-id{flex:0 0 auto;padding:5px 9px;border-radius:9px;background:rgba(124,205,255,.13);border:1px solid rgba(154,224,255,.28);color:#c7f1ff;font-weight:850;font-size:12px;letter-spacing:.04em}
+.rule-title{font-size:clamp(16px,2vw,19px);line-height:1.35;color:#f5fbff}
+.rule-card>p{line-height:1.72;font-size:15px;color:#d9eafa;margin:15px 0}
+.rule-card .ru{padding:12px 14px;border-radius:12px;background:rgba(3,19,38,.42);color:#a9c5df;font-size:13px}
+.penalty{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,190,92,.12);border:1px solid rgba(255,190,92,.26);color:#ffdc9c;font-size:12px;font-weight:750}
+.section-card{min-height:112px;border-radius:20px;background:linear-gradient(135deg,rgba(20,66,106,.9),rgba(7,29,55,.96));box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.section-card:hover{transform:translateY(-4px);border-color:rgba(154,229,255,.65);box-shadow:0 16px 34px rgba(0,0,0,.28),0 0 24px rgba(74,185,255,.12)}
+.search{min-height:54px;background:rgba(4,23,46,.88);border-color:rgba(135,213,255,.38);box-shadow:inset 0 1px 10px rgba(0,0,0,.15)}
+@media(prefers-reduced-motion:reduce){.rule-card,.section-card{transition:none}.rule-card:hover,.section-card:hover{transform:none}}
+</style>
 
 </head>
 
@@ -766,12 +781,12 @@ body > :not(.aurora-live-bg) {
 <p id="intro">Єдиний кодекс BUKOVEL RP: правила спільноти, рольової взаємодії та внутрішнього правопорядку. Покарання визначаються пропорційно тяжкості, наміру, наслідкам, повторності та доказам.</p>
 <div class="stats">
 <div class="stat">
-<b id="sectionTotal">23</b>
+<b id="sectionTotal">24</b>
 <span id="sectionsLabel">розділи</span>
 </div>
 
 <div class="stat">
-<b id="totalRules">199</b>
+<b id="totalRules">237</b>
 <span id="rulesLabel">пункти кодексу</span>
 </div>
 
@@ -843,7 +858,7 @@ body > :not(.aurora-live-bg) {
 
 <footer class="footer">
 <span>© 2026 BUKOVEL RP · Rules Code</span>
-<span id="footerCount">23 розділи / 199 пунктів</span>
+<span id="footerCount">24 розділи / 237 пунктів</span>
 </footer>
 
 </main>
@@ -2742,4 +2757,173 @@ body > :not(.aurora-live-bg) {
       }
     ]
   ]
-];;;;let lang='uk',active=-1,mode='all',filter='all',saved=[];try{saved=JSON.parse(localStorage.getItem('bukovelSavedRules')||'[]')}catch(e){saved=[]}const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const tr=(u,r)=>lang==='uk'?u:r;const sectionName=s=>lang==='uk'?s[0]:s[1];const ruleName=r=>lang==='uk'?r.uk:r.ru;const ruleText=r=>lang==='uk'?r.du:r.dr;const penaltyLabel=p=>p;const allRules=()=>S.flatMap((s,si)=>s[2].map(r=>({r,si})));const total=allRules().length;$('totalRules').textContent=total;$('sectionTotal').textContent=S.length;$('footerCount').textContent=tr(`${S.length} розділи / ${total} пунктів`,`${S.length} раздела / ${total} пунктов`);function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}function updateLabels(){ $('pageTitle').innerHTML=tr('Правила <span>сервера</span>','Правила <span>сервера</span>'); $('intro').textContent=tr('Єдиний кодекс BUKOVEL RP: правила спільноти, рольової взаємодії та внутрішнього правопорядку. Покарання визначаються пропорційно тяжкості, наміру, наслідкам, повторності та доказам.','Единый кодекс BUKOVEL RP: правила сообщества, ролевого взаимодействия и внутреннего порядка. Наказания определяются соразмерно тяжести, умыслу, последствиям, повторности и доказательствам.'); $('sectionsLabel').textContent=tr('розділи','раздела');$('rulesLabel').textContent=tr('пункти кодексу','пункта кодекса'); $('allLabel').textContent=tr('Усі розділи','Все разделы');$('savedLabel').textContent=tr('Збережені','Сохранённые');$('filterLabel').textContent=tr('Покарання','Наказания'); $('backBtn').textContent=tr('← Назад','← Назад');$('sidebarTitle').textContent=tr('Зміст','Содержание'); $('search').placeholder=tr('Номер пункту, слово або ситуація','Номер пункта, слово или ситуация'); $('langSwitch').textContent=lang==='uk'?'🇺🇦 UA':'🇷🇺 RU';}function sectionCard(s,i){ const icons=['▤','♧','⌖','⚑','◈','↪','♙','♫','☷','⚠','⚙','✧','♡','⚖','▣','▤','▧','⚖','☷','◉','▦','◇','⬡']; return `<button class="section-card" data-open="${i}"><span class="sicon">${icons[i]||'❄'}</span><span><span class="smeta">${tr('РОЗДІЛ','РАЗДЕЛ')} ${String(i+1).padStart(2,'0')}</span><strong>${esc(sectionName(s))}</strong><small>${s[2].length} ${tr('пунктів','пунктов')}</small></span><span class="arrow">›</span></button>`;}function home(){ active=-1;$('homeView').classList.remove('hidden');$('detailView').classList.add('hidden');$('allTab').classList.toggle('active',mode==='all');$('savedTab').classList.toggle('active',mode==='saved'); let q=$('search').value.trim().toLocaleLowerCase();let html=''; if(mode==='all'&&!q&&filter==='all'){html=S.map(sectionCard).join('');$('resultLine').textContent='';} else {  let list=allRules().filter(x=>{   let hay=[x.r.id,x.r.uk,x.r.ru,x.r.du,x.r.dr,sectionName(S[x.si])].join(' ').toLocaleLowerCase();   let okQ=!q||hay.includes(q);let okSaved=mode!=='saved'||saved.includes(x.r.id);let okFilter=filter==='all'||x.r.penalty===filter;   return okQ&&okSaved&&okFilter;  });  $('resultLine').textContent=tr(`Знайдено пунктів: ${list.length}`,`Найдено пунктов: ${list.length}`);  html=list.length?list.map(x=>ruleCard(x.r)).join(''):`<div class="empty" style="grid-column:1/-1"><div style="font-size:42px">♧</div><h2>${tr('Нічого не знайдено','Ничего не найдено')}</h2><p>${tr('Спробуйте змінити пошуковий запит або фільтр.','Попробуйте изменить поисковый запрос или фильтр.')}</p></div>`; } $('homeContent').className=(mode==='all'&&!q&&filter==='all')?'grid':''; $('homeContent').innerHTML=html; document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openSection(Number(b.dataset.open)))); bindActions();}function ruleCard(r){ let isSaved=saved.includes(r.id); return `<article class="rule-card" id="r-${r.id}"><div class="rtitle"><span class="rule-id">${esc(r.id)}</span><strong class="rule-title">${esc(ruleName(r))}</strong><div class="actions"><button title="${tr('Зберегти','Сохранить')}" data-save="${r.id}">${isSaved?'★':'☆'}</button><button title="${tr('Копіювати посилання','Копировать ссылку')}" data-copy="${r.id}">↗</button></div></div><p>${esc(ruleText(r))}</p><p class="ru"><b>${tr('RU:','UA:')}</b> ${esc(lang==='uk'?r.dr:r.du)}</p><span class="penalty">${tr('Категорія розгляду:','Категория рассмотрения:')} ${esc(penaltyLabel(r.penalty))}</span></article>`;}function bindActions(){ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{  const id=b.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];  try{localStorage.setItem('bukovelSavedRules',JSON.stringify(saved))}catch(e){toast(tr('Не вдалося зберегти в цьому браузері','Не удалось сохранить в этом браузере'))}  b.textContent=saved.includes(id)?'★':'☆';toast(saved.includes(id)?tr('Правило збережено','Правило сохранено'):tr('Правило видалено зі збережених','Правило удалено из сохранённых')); }); document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{  const url=location.href.split('#')[0]+'#r-'+b.dataset.copy;  try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);else{let t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast(tr('Посилання скопійовано','Ссылка скопирована'))}catch(e){toast(url)} });}function openSection(i,focusId=null){ active=i;mode='all';$('homeView').classList.add('hidden');$('detailView').classList.remove('hidden'); const s=S[i];$('sectionNo').textContent=`${tr('РОЗДІЛ','РАЗДЕЛ')} ${String(i+1).padStart(2,'0')} / ${S.length}`; $('sectionTitle').textContent=sectionName(s);$('sectionCount').textContent=tr(`Пунктів у розділі: ${s[2].length}`,`Пунктов в разделе: ${s[2].length}`); $('pointNav').innerHTML=s[2].map(r=>`<button class="point-link" data-jump="${r.id}"><b>${r.id}</b>${esc(ruleName(r))}</button>`).join(''); const zoneMap=i===2?`<section class="zone-map"><h3>🗺️ ${tr('Карта зелених зон і гетто','Карта зелёных зон и гетто')}</h3><p>${tr('Карта Emergency Hamburg з позначеннями BUKOVEL RP. Зелений — безпечні території, червоний — гетто.','Карта Emergency Hamburg с обозначениями BUKOVEL RP. Зелёный — безопасные территории, красный — гетто.')}</p><div class="map-frame"><img src="https://wiki.emergency-hamburg.com/map/map_black.png" alt="Emergency Hamburg map" loading="lazy"><svg class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Зони сервера"><polygon points="0,18 34,18 36,69 0,69" fill="#ef3030" fill-opacity=".30" stroke="#ff4b4b" stroke-width=".8"/><text x="17" y="43" text-anchor="middle" fill="#fff" stroke="#720000" stroke-width=".45" paint-order="stroke" font-size="4.2" font-weight="900">ГЕТТО</text><g fill="#24d46a" fill-opacity=".38" stroke="#5dff9b" stroke-width=".9"><circle cx="50.5" cy="44.5" r="5"/><circle cx="76.95" cy="81.44" r="5"/><circle cx="91.37" cy="62.56" r="5"/><circle cx="41.38" cy="46.96" r="5"/><circle cx="88" cy="89" r="5"/></g><g fill="#fff" stroke="#052018" stroke-width=".45" paint-order="stroke" font-size="2.8" font-weight="800"><text x="50.5" y="44.5" text-anchor="middle" dy=".9">ЛІКАРНЯ</text><text x="76.95" y="81.44" text-anchor="middle" dy=".9">УЧАСТОК</text><text x="91.37" y="62.56" text-anchor="middle" dy=".9">ПОЖЕЖНА</text><text x="41.38" y="46.96" text-anchor="middle" dy=".9">HARS</text><text x="88" y="89" text-anchor="middle" dy=".9">СУД*</text></g></svg></div><div class="map-legend"><span>🟢 ${tr('Зелені зони','Зелёные зоны')}</span><span>🔴 ${tr('Гетто','Гетто')}</span></div><p class="map-note">${tr('*Суд позначено орієнтовно за описом: міст біля краю карти поруч із будинками. Перевір точну точку в грі перед публікацією. Межа гетто нанесена приблизно між Farm Shop та Clothing Store.','*Суд отмечен ориентировочно по описанию: мост у края карты рядом с домами. Проверь точку в игре перед публикацией. Граница гетто нанесена приблизительно между Farm Shop и Clothing Store.')} <a href="https://wiki.emergency-hamburg.com/locations" target="_blank" rel="noopener">Emergency Hamburg Wiki</a></p></section>`:'';$('rulesContent').innerHTML=zoneMap+s[2].map(ruleCard).join(''); $('pointNav').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jumpRule(b.dataset.jump)); $('backBtn').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);home()}; bindActions(); if(focusId){setTimeout(()=>jumpRule(focusId),100)}else window.scrollTo({top:0,behavior:'smooth'});}function jumpRule(id){ const el=$('r-'+id);if(!el)return; document.querySelectorAll('.point-link').forEach(b=>b.classList.toggle('active',b.dataset.jump===id)); document.querySelectorAll('.rule-card').forEach(e=>e.classList.remove('highlight')); el.classList.add('highlight');el.scrollIntoView({behavior:'smooth',block:'center'});}function showSaved(){mode='saved';$('allTab').classList.remove('active');$('savedTab').classList.add('active');home()}function showAll(){mode='all';$('savedTab').classList.remove('active');$('allTab').classList.add('active');home()}function fillFilter(){ const opts=['all','Warn','Попередження','Ban','Permanent Ban','Kick / Mute','Штраф','КПЗ']; $('filterMenu').innerHTML=opts.map(p=>`<button data-filter="${p}" class="${filter===p?'active':''}">${p==='all'?tr('Усі покарання','Все наказания'):esc(p)}</button>`).join(''); $('filterMenu').querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$('filterMenu').classList.remove('show');fillFilter();home()});}$('filterBtn').onclick=()=>$('filterMenu').classList.toggle('show');document.addEventListener('click',e=>{if(!e.target.closest('.filterbox'))$('filterMenu').classList.remove('show')});$('allTab').onclick=showAll;$('savedTab').onclick=showSaved;$('search').oninput=()=>{mode='all';home()};$('langSwitch').onclick=()=>{lang=lang==='uk'?'ru':'uk';updateLabels();fillFilter();if(active>=0)openSection(active);else home()};document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$('landing').classList.add('hidden');updateLabels();fillFilter();home();});$('snowToggle').onclick=()=>{const el=$('snow');el.classList.toggle('hidden');$('snowToggle').textContent=el.classList.contains('hidden')?'❄ OFF':'❄ ON'};function snowflakes(){for(let i=0;i<34;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(9+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*18)+'s';$('snow').appendChild(f)}}snowflakes();function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([] ,{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString(lang==='uk'?'uk-UA':'ru-RU')}clock();setInterval(clock,30000);function handleHash(){const m=location.hash.match(/^#r-(\d+\.\d+)$/);if(!m)return;const id=m[1];const si=S.findIndex(s=>s[2].some(r=>r.id===id));if(si>=0){$('landing').classList.add('hidden');openSection(si,id)}}fillFilter();updateLabels();home();handleHash();window.addEventListener('hashchange',handleHash);</script></body></html>
+,
+  [
+    "Злочини: пограбування та вбивства",
+    "Преступления: ограбления и убийства",
+    [
+      {
+            "id": "24.1",
+            "uk": "Пограбування магазину",
+            "ru": "Ограбление магазина",
+            "du": "Пограбування звичайного магазину є окремою кримінальною RP-подією. Воно дозволене лише там, де це підтримують правила та механіки сервера, поза зеленими зонами й без примусу випадкових гравців до участі. Учасники мають дотримуватися правил початку сцени, її завершення та втручання служб. Не можна використовувати магазин як привід для безперервного переслідування працівників або відвідувачів.",
+            "dr": "Ограбление обычного магазина является отдельным криминальным RP-событием. Оно разрешено только там, где это допускают правила и механики сервера, вне зелёных зон и без принуждения случайных игроков к участию. Участники обязаны соблюдать правила начала и завершения сцены, а также вмешательства служб. Нельзя использовать магазин как повод для постоянного преследования работников или посетителей.",
+            "penalty": "Порушення порядку сцени — попередження або Kick; грубе чи повторне порушення — тимчасове блокування.",
+            "keywords": "пограбування магазин магазин магазину robbery shop ограбление магазина"
+      },
+      {
+            "id": "24.2",
+            "uk": "Пограбування банку",
+            "ru": "Ограбление банка",
+            "du": "Пограбування банку вважається великою кримінальною RP-подією. Воно має відбуватися як узгоджена ігрова сцена, якщо така подія дозволена сервером. Заборонено штучно створювати перевагу через змову з учасниками іншої сторони, позаігрову інформацію, баги або навмисне переривання сцени. Службові фракції повинні мати можливість відреагувати відповідно до своїх повноважень.",
+            "dr": "Ограбление банка считается крупным криминальным RP-событием. Оно должно проходить как согласованная игровая сцена, если такое событие разрешено сервером. Запрещено искусственно создавать преимущество через сговор с участниками другой стороны, внеигровую информацию, баги или намеренное прерывание сцены. Служебные фракции должны иметь возможность отреагировать в пределах своих полномочий.",
+            "penalty": "Порушення — Kick або тимчасове блокування; організовані зловживання — тривале блокування.",
+            "keywords": "пограбування банк банку robbery bank ограбление банка"
+      },
+      {
+            "id": "24.3",
+            "uk": "Пограбування ювелірного магазину",
+            "ru": "Ограбление ювелирного магазина",
+            "du": "Пограбування ювелірного магазину є окремою великою кримінальною подією. Усі дії мають залишатися в межах ігрових механік та RP. Заборонено вимагати від інших гравців предмети, валюту або послуги поза грою, використовувати сторонні програми чи продовжувати конфлікт після завершення події без нової рольової причини.",
+            "dr": "Ограбление ювелирного магазина является отдельным крупным криминальным событием. Все действия должны оставаться в рамках игровых механик и RP. Запрещено требовать от других игроков предметы, валюту или услуги вне игры, использовать сторонние программы или продолжать конфликт после завершения события без новой ролевой причины.",
+            "penalty": "Порушення — тимчасове блокування; повторне або технічне зловживання — тривале блокування.",
+            "keywords": "пограбування ювелірка ювелірного магазину ювелирка ограбление jewelry"
+      },
+      {
+            "id": "24.4",
+            "uk": "Пограбування торгового автомата",
+            "ru": "Ограбление торгового автомата",
+            "du": "Взаємодія з торговим автоматом, якщо вона передбачає кримінальну RP-подію, не дає права нападати на всіх гравців поблизу. Заборонено втягувати перехожих без рольової причини, блокувати доступ до громадського місця або використовувати повторювану дію для навмисного зриву гри.",
+            "dr": "Взаимодействие с торговым автоматом, если оно предполагает криминальное RP-событие, не даёт права нападать на всех игроков поблизости. Запрещено втягивать прохожих без ролевой причины, блокировать доступ к общественному месту или использовать повторяющееся действие для намеренного срыва игры.",
+            "penalty": "Попередження або Kick; за напад чи систематичний зрив RP — тимчасове блокування.",
+            "keywords": "пограбування торговий автомат автомат vending machine ограбление автомата"
+      },
+      {
+            "id": "24.5",
+            "uk": "Пограбування контейнерів",
+            "ru": "Ограбление контейнеров",
+            "du": "Пограбування або незаконне привласнення вмісту контейнерів, якщо це передбачено ігровою механікою, має відбуватися без зловживання багами та без переслідування сторонніх гравців. Заборонено привласнювати чужі речі через помилки системи, домовленості поза грою або обман адміністрації.",
+            "dr": "Ограбление или незаконное присвоение содержимого контейнеров, если это предусмотрено игровой механикой, должно происходить без злоупотребления багами и без преследования посторонних игроков. Запрещено присваивать чужие вещи через ошибки системы, договорённости вне игры или обман администрации.",
+            "penalty": "Повернення майна за можливості, Kick або тимчасове блокування; умисне використання багів — тривале блокування.",
+            "keywords": "пограбування контейнер контейнери контейнерів ограбление контейнеров cargo"
+      },
+      {
+            "id": "24.6",
+            "uk": "Загальні умови кримінального пограбування",
+            "ru": "Общие условия криминального ограбления",
+            "du": "Кожне пограбування повинно мати зрозумілу ігрову причину, допустиме місце та логічний початок і завершення. Заборонено проводити пограбування в зелених зонах, під час захищених подій або щодо гравця, який не має реальної можливості брати участь у сцені. Гетто не скасовує заборону читів, багів, позаігрового примусу та безпідставного DM.",
+            "dr": "Каждое ограбление должно иметь понятную игровую причину, допустимое место, логичное начало и завершение. Запрещено проводить ограбления в зелёных зонах, во время защищённых событий или в отношении игрока, который не имеет реальной возможности участвовать в сцене. Гетто не отменяет запрет читов, багов, принуждения вне игры и необоснованного DM.",
+            "penalty": "Від попередження до тимчасового або тривалого блокування залежно від тяжкості та повторності.",
+            "keywords": "пограбування ограбление robbery крадіжка грабіж"
+      },
+      {
+            "id": "24.7",
+            "uk": "Вбивство цивільної особи без RP-причини",
+            "ru": "Убийство гражданского лица без RP-причины",
+            "du": "Навмисне позбавлення життя персонажа цивільного гравця без достатньої рольової причини заборонене. Сам факт зустрічі, відмова виконати необґрунтовану вимогу, випадкова присутність або особиста неприязнь не є підставою для вбивства. Ситуація має оцінюватися за повним контекстом RP та доказами.",
+            "dr": "Намеренное убийство персонажа гражданского игрока без достаточной ролевой причины запрещено. Сам факт встречи, отказ выполнить необоснованное требование, случайное присутствие или личная неприязнь не являются основанием для убийства. Ситуация оценивается по полному контексту RP и доказательствам.",
+            "penalty": "Тимчасове блокування; за грубе або повторне порушення — тривале блокування.",
+            "keywords": "вбивство вбити вбивство людини цивільний civilian murder убийство гражданского"
+      },
+      {
+            "id": "24.8",
+            "uk": "Вбивство працівника державної фракції",
+            "ru": "Убийство сотрудника государственной фракции",
+            "du": "Працівник державної фракції не має імунітету від кримінальних RP-сцен, але його вбивство повинно мати чітку рольову підставу та відповідати правилам конфлікту. Заборонено вбивати працівника лише через форму, посаду, затримання або бажання зірвати службову роботу. Не можна використовувати цю статтю для автоматичного покарання за будь-яку законну RP-сутичку.",
+            "dr": "Сотрудник государственной фракции не имеет иммунитета от криминальных RP-сцен, однако его убийство должно иметь чёткое ролевое основание и соответствовать правилам конфликта. Запрещено убивать сотрудника только из-за формы, должности, задержания или желания сорвать служебную работу. Эта статья не применяется автоматически к любой законной RP-конфронтации.",
+            "penalty": "За вбивство без RP-підстави — тимчасове блокування; за повторність або зрив роботи фракції — тривале.",
+            "keywords": "вбивство працівника держави держслужбовець поліція поліцейський державна фракція убийство госслужащего"
+      },
+      {
+            "id": "24.9",
+            "uk": "DM — вбивство без рольової причини",
+            "ru": "DM — убийство без ролевой причины",
+            "du": "DM (Deathmatch) — напад або вбивство іншого персонажа без належної RP-причини та без логічного розвитку сцени. Заборонено атакувати гравців лише заради розваги, статистики, помсти поза грою або випадкового вибору цілі. Наявність зброї чи можливість завдати шкоди не створює рольової підстави.",
+            "dr": "DM (Deathmatch) — нападение или убийство другого персонажа без надлежащей RP-причины и логичного развития сцены. Запрещено атаковать игроков ради развлечения, статистики, мести вне игры или случайного выбора цели. Наличие оружия или возможность нанести вред не создаёт ролевого основания.",
+            "penalty": "Kick або тимчасове блокування; повторний DM — тривале блокування.",
+            "keywords": "dm deathmatch дм вбивство без причини убийство без причины"
+      },
+      {
+            "id": "24.10",
+            "uk": "RDM — випадкове або безпідставне вбивство",
+            "ru": "RDM — случайное или необоснованное убийство",
+            "du": "RDM — різновид DM, коли гравець без належного контексту атакує випадкових учасників або кількох різних гравців. Заборонено починати серію нападів без спільної RP-причини. Адміністрація враховує послідовність подій, свідчення та відеодокази, а не лише фінальний результат сцени.",
+            "dr": "RDM — разновидность DM, когда игрок без надлежащего контекста атакует случайных участников или нескольких разных игроков. Запрещено начинать серию нападений без общей ролевой причины. Администрация учитывает последовательность событий, свидетельства и видеодоказательства, а не только итог сцены.",
+            "penalty": "Тимчасове блокування; масові або повторні випадки — тривале блокування.",
+            "keywords": "rdm рандомне вбивство случайное убийство"
+      },
+      {
+            "id": "24.11",
+            "uk": "RK — повернення заради помсти",
+            "ru": "RK — возвращение ради мести",
+            "du": "RK (Revenge Kill) — повернення до конфлікту після смерті персонажа з метою помститися за попередню сцену, використовуючи пам’ять про обставини, які персонаж не повинен пам’ятати за правилами сервера. Заборонено відразу шукати учасників попередньої події для повторного нападу.",
+            "dr": "RK (Revenge Kill) — возвращение к конфликту после смерти персонажа с целью отомстить за предыдущую сцену, используя память об обстоятельствах, которые персонаж не должен помнить по правилам сервера. Запрещено сразу искать участников предыдущего события для повторного нападения.",
+            "penalty": "Попередження або Kick; повторний випадок — тимчасове блокування.",
+            "keywords": "rk revenge kill помста після смерті месть после смерти"
+      },
+      {
+            "id": "24.12",
+            "uk": "VDM — навмисне використання транспорту для нападу",
+            "ru": "VDM — намеренное использование транспорта для нападения",
+            "du": "VDM — використання транспортного засобу для навмисного завдання шкоди персонажам без належної RP-причини. Заборонено навмисно наїжджати на гравців, використовувати транспорт як засіб безпідставного нападу або повторювати такі дії для зриву гри. Звичайна випадкова дорожня пригода оцінюється окремо за контекстом.",
+            "dr": "VDM — использование транспортного средства для намеренного причинения вреда персонажам без надлежащей ролевой причины. Запрещено намеренно наезжать на игроков, использовать транспорт как средство необоснованного нападения или повторять такие действия для срыва игры. Обычная случайная дорожная ситуация оценивается отдельно по контексту.",
+            "penalty": "Kick або тимчасове блокування; повторний VDM — тривале блокування.",
+            "keywords": "vdm vehicle deathmatch наїзд машина транспорт наезд"
+      },
+      {
+            "id": "24.13",
+            "uk": "Вбивство в зеленій зоні",
+            "ru": "Убийство в зелёной зоне",
+            "du": "Заборонено починати або продовжувати напад із метою вбивства в зеленій зоні. Не можна заманювати гравця до лікарні, суду, поліцейської дільниці, пожежної станції чи HARS, щоб скористатися присутністю інших або зірвати захищену діяльність. Якщо конфлікт почався поза зоною, його не можна навмисно переносити всередину.",
+            "dr": "Запрещено начинать или продолжать нападение с целью убийства в зелёной зоне. Нельзя заманивать игрока в больницу, суд, полицейский участок, пожарную станцию или HARS, чтобы воспользоваться присутствием других или сорвать защищённую деятельность. Если конфликт начался вне зоны, его нельзя намеренно переносить внутрь.",
+            "penalty": "Тимчасове блокування; навмисний або повторний зрив захищеної зони — тривале.",
+            "keywords": "вбивство зелена зона лікарня суд участок пожежна HARS убийство зелёная зона"
+      },
+      {
+            "id": "24.14",
+            "uk": "Вбивство заручника або беззахисного учасника сцени",
+            "ru": "Убийство заложника или беззащитного участника сцены",
+            "du": "Заборонено без належної RP-підстави вбивати заручника, затриманого або учасника, який уже не становить загрози та перебуває під контролем сцени. Службові й кримінальні фракції повинні залишати простір для переговорів, допомоги та логічного завершення події. Цей пункт не встановлює автоматичної заборони будь-якого сюжетного ризику, але вимагає обґрунтованості.",
+            "dr": "Запрещено без надлежащего ролевого основания убивать заложника, задержанного или участника, который уже не представляет угрозы и находится под контролем сцены. Служебные и криминальные фракции должны оставлять пространство для переговоров, помощи и логичного завершения события. Этот пункт не запрещает любой сюжетный риск автоматически, но требует обоснованности.",
+            "penalty": "Тимчасове або тривале блокування залежно від обставин.",
+            "keywords": "вбивство заручник затриманий hostage убийство заложника"
+      },
+      {
+            "id": "24.15",
+            "uk": "Spawn Kill — напад біля місця появи",
+            "ru": "Spawn Kill — нападение у места появления",
+            "du": "Заборонено атакувати персонажа одразу після появи або відродження, коли він не має чесної можливості зорієнтуватися та взяти участь у RP. Не можна чергувати біля місць появи з метою повторного усунення того самого гравця.",
+            "dr": "Запрещено атаковать персонажа сразу после появления или возрождения, когда у него нет честной возможности сориентироваться и участвовать в RP. Нельзя дежурить у мест появления с целью повторного устранения одного и того же игрока.",
+            "penalty": "Kick або тимчасове блокування; систематичний Spawn Kill — тривале блокування.",
+            "keywords": "spawn kill спавн кемпинг місце появи возрождение"
+      },
+      {
+            "id": "24.16",
+            "uk": "Заборона масового безпідставного вбивства",
+            "ru": "Запрет массовых необоснованных убийств",
+            "du": "Серія нападів на багатьох гравців без спільної рольової причини вважається особливо грубим порушенням. Заборонено перетворювати громадські місця, події або точки появи на місце безперервних атак. Адміністрація може розглядати кожен епізод окремо та враховувати загальну поведінку учасника.",
+            "dr": "Серия нападений на многих игроков без общей ролевой причины считается особо грубым нарушением. Запрещено превращать общественные места, события или точки появления в место непрерывных атак. Администрация может рассматривать каждый эпизод отдельно и учитывать общее поведение участника.",
+            "penalty": "Тривале блокування; у винятково грубих або повторних випадках — постійне блокування.",
+            "keywords": "масове вбивство mass killing серія нападів массовое убийство"
+      },
+      {
+            "id": "24.17",
+            "uk": "Зловживання кримінальною RP-сценою",
+            "ru": "Злоупотребление криминальной RP-сценой",
+            "du": "Пограбування, викрадення чи конфлікт не можуть використовуватися для нескінченного утримання гравця, навмисного приниження або блокування його участі в сервері. Сцена повинна мати зрозумілу мету та завершуватися після її досягнення або втрати підстав. Заборонені вимоги реальних грошей, паролів, контактів чи дій поза грою.",
+            "dr": "Ограбление, похищение или конфликт нельзя использовать для бесконечного удержания игрока, намеренного унижения или блокирования его участия на сервере. Сцена должна иметь понятную цель и завершаться после её достижения или утраты оснований. Запрещены требования реальных денег, паролей, контактов или действий вне игры.",
+            "penalty": "Kick або тимчасове блокування; систематичне зловживання — тривале блокування.",
+            "keywords": "пограбування викрадення зловживання заложник hostage abuse"
+      },
+      {
+            "id": "24.18",
+            "uk": "Докази та розгляд скарг щодо пограбувань і вбивств",
+            "ru": "Доказательства и рассмотрение жалоб на ограбления и убийства",
+            "du": "Під час розгляду скарги адміністрація оцінює відео, свідчення, часову послідовність, попередню RP-причину та дії всіх сторін. Окремий кадр або повідомлення без контексту не завжди доводить порушення. Учасники не повинні підробляти, обрізати докази з метою введення в оману або тиснути на заявника.",
+            "dr": "При рассмотрении жалобы администрация оценивает видео, свидетельства, последовательность событий, предшествующую RP-причину и действия всех сторон. Отдельный кадр или сообщение без контекста не всегда доказывает нарушение. Участники не должны подделывать, обрезать доказательства с целью введения в заблуждение или давить на заявителя.",
+            "penalty": "За фальсифікацію доказів — тимчасове або тривале блокування; за тиск — попередження чи Kick.",
+            "keywords": "скарга докази відео evidence жалоба доказательства"
+      }
+]
+  ]
+];;;;let lang='uk',active=-1,mode='all',filter='all',saved=[];try{saved=JSON.parse(localStorage.getItem('bukovelSavedRules')||'[]')}catch(e){saved=[]}const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const tr=(u,r)=>lang==='uk'?u:r;const sectionName=s=>lang==='uk'?s[0]:s[1];const ruleName=r=>lang==='uk'?r.uk:r.ru;const ruleText=r=>lang==='uk'?r.du:r.dr;const penaltyLabel=p=>p;const allRules=()=>S.flatMap((s,si)=>s[2].map(r=>({r,si})));const total=allRules().length;$('totalRules').textContent=total;$('sectionTotal').textContent=S.length;$('footerCount').textContent=tr(`${S.length} розділи / ${total} пунктів`,`${S.length} раздела / ${total} пунктов`);function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}function updateLabels(){ $('pageTitle').innerHTML=tr('Правила <span>сервера</span>','Правила <span>сервера</span>'); $('intro').textContent=tr('Єдиний кодекс BUKOVEL RP: правила спільноти, рольової взаємодії та внутрішнього правопорядку. Покарання визначаються пропорційно тяжкості, наміру, наслідкам, повторності та доказам.','Единый кодекс BUKOVEL RP: правила сообщества, ролевого взаимодействия и внутреннего порядка. Наказания определяются соразмерно тяжести, умыслу, последствиям, повторности и доказательствам.'); $('sectionsLabel').textContent=tr('розділи','раздела');$('rulesLabel').textContent=tr('пункти кодексу','пункта кодекса'); $('allLabel').textContent=tr('Усі розділи','Все разделы');$('savedLabel').textContent=tr('Збережені','Сохранённые');$('filterLabel').textContent=tr('Покарання','Наказания'); $('backBtn').textContent=tr('← Назад','← Назад');$('sidebarTitle').textContent=tr('Зміст','Содержание'); $('search').placeholder=tr('Номер пункту, слово або ситуація','Номер пункта, слово или ситуация'); $('langSwitch').textContent=lang==='uk'?'🇺🇦 UA':'🇷🇺 RU';}function sectionCard(s,i){ const icons=['▤','♧','⌖','⚑','◈','↪','♙','♫','☷','⚠','⚙','✧','♡','⚖','▣','▤','▧','⚖','☷','◉','▦','◇','⬡']; return `<button class="section-card" data-open="${i}"><span class="sicon">${icons[i]||'❄'}</span><span><span class="smeta">${tr('РОЗДІЛ','РАЗДЕЛ')} ${String(i+1).padStart(2,'0')}</span><strong>${esc(sectionName(s))}</strong><small>${s[2].length} ${tr('пунктів','пунктов')}</small></span><span class="arrow">›</span></button>`;}function home(){ active=-1;$('homeView').classList.remove('hidden');$('detailView').classList.add('hidden');$('allTab').classList.toggle('active',mode==='all');$('savedTab').classList.toggle('active',mode==='saved'); let q=$('search').value.trim().toLocaleLowerCase();let html=''; if(mode==='all'&&!q&&filter==='all'){html=S.map(sectionCard).join('');$('resultLine').textContent='';} else {  let list=allRules().filter(x=>{   let hay=[x.r.id,x.r.uk,x.r.ru,x.r.du,x.r.dr,x.r.keywords||'',sectionName(S[x.si])].join(' ').toLocaleLowerCase();   let okQ=!q||hay.includes(q);let okSaved=mode!=='saved'||saved.includes(x.r.id);let okFilter=filter==='all'||x.r.penalty===filter;   return okQ&&okSaved&&okFilter;  });  $('resultLine').textContent=tr(`Знайдено пунктів: ${list.length}`,`Найдено пунктов: ${list.length}`);  html=list.length?list.map(x=>ruleCard(x.r)).join(''):`<div class="empty" style="grid-column:1/-1"><div style="font-size:42px">♧</div><h2>${tr('Нічого не знайдено','Ничего не найдено')}</h2><p>${tr('Спробуйте змінити пошуковий запит або фільтр.','Попробуйте изменить поисковый запрос или фильтр.')}</p></div>`; } $('homeContent').className=(mode==='all'&&!q&&filter==='all')?'grid':''; $('homeContent').innerHTML=html; document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openSection(Number(b.dataset.open)))); bindActions();}function ruleCard(r){ let isSaved=saved.includes(r.id); return `<article class="rule-card" id="r-${r.id}"><div class="rtitle"><span class="rule-id">${esc(r.id)}</span><strong class="rule-title">${esc(ruleName(r))}</strong><div class="actions"><button title="${tr('Зберегти','Сохранить')}" data-save="${r.id}">${isSaved?'★':'☆'}</button><button title="${tr('Копіювати посилання','Копировать ссылку')}" data-copy="${r.id}">↗</button></div></div><p>${esc(ruleText(r))}</p><p class="ru"><b>${tr('RU:','UA:')}</b> ${esc(lang==='uk'?r.dr:r.du)}</p><span class="penalty">${tr('Категорія розгляду:','Категория рассмотрения:')} ${esc(penaltyLabel(r.penalty))}</span></article>`;}function bindActions(){ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{  const id=b.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];  try{localStorage.setItem('bukovelSavedRules',JSON.stringify(saved))}catch(e){toast(tr('Не вдалося зберегти в цьому браузері','Не удалось сохранить в этом браузере'))}  b.textContent=saved.includes(id)?'★':'☆';toast(saved.includes(id)?tr('Правило збережено','Правило сохранено'):tr('Правило видалено зі збережених','Правило удалено из сохранённых')); }); document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{  const url=location.href.split('#')[0]+'#r-'+b.dataset.copy;  try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);else{let t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast(tr('Посилання скопійовано','Ссылка скопирована'))}catch(e){toast(url)} });}function openSection(i,focusId=null){ active=i;mode='all';$('homeView').classList.add('hidden');$('detailView').classList.remove('hidden'); const s=S[i];$('sectionNo').textContent=`${tr('РОЗДІЛ','РАЗДЕЛ')} ${String(i+1).padStart(2,'0')} / ${S.length}`; $('sectionTitle').textContent=sectionName(s);$('sectionCount').textContent=tr(`Пунктів у розділі: ${s[2].length}`,`Пунктов в разделе: ${s[2].length}`); $('pointNav').innerHTML=s[2].map(r=>`<button class="point-link" data-jump="${r.id}"><b>${r.id}</b>${esc(ruleName(r))}</button>`).join(''); const zoneMap=i===2?`<section class="zone-map"><h3>🗺️ ${tr('Карта зелених зон і гетто','Карта зелёных зон и гетто')}</h3><p>${tr('Карта Emergency Hamburg з позначеннями BUKOVEL RP. Зелений — безпечні території, червоний — гетто.','Карта Emergency Hamburg с обозначениями BUKOVEL RP. Зелёный — безопасные территории, красный — гетто.')}</p><div class="map-frame"><img src="https://wiki.emergency-hamburg.com/map/map_black.png" alt="Emergency Hamburg map" loading="lazy"><svg class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Зони сервера"><polygon points="0,18 34,18 36,69 0,69" fill="#ef3030" fill-opacity=".30" stroke="#ff4b4b" stroke-width=".8"/><text x="17" y="43" text-anchor="middle" fill="#fff" stroke="#720000" stroke-width=".45" paint-order="stroke" font-size="4.2" font-weight="900">ГЕТТО</text><g fill="#24d46a" fill-opacity=".38" stroke="#5dff9b" stroke-width=".9"><circle cx="50.5" cy="44.5" r="5"/><circle cx="76.95" cy="81.44" r="5"/><circle cx="91.37" cy="62.56" r="5"/><circle cx="41.38" cy="46.96" r="5"/><circle cx="88" cy="89" r="5"/></g><g fill="#fff" stroke="#052018" stroke-width=".45" paint-order="stroke" font-size="2.8" font-weight="800"><text x="50.5" y="44.5" text-anchor="middle" dy=".9">ЛІКАРНЯ</text><text x="76.95" y="81.44" text-anchor="middle" dy=".9">УЧАСТОК</text><text x="91.37" y="62.56" text-anchor="middle" dy=".9">ПОЖЕЖНА</text><text x="41.38" y="46.96" text-anchor="middle" dy=".9">HARS</text><text x="88" y="89" text-anchor="middle" dy=".9">СУД*</text></g></svg></div><div class="map-legend"><span>🟢 ${tr('Зелені зони','Зелёные зоны')}</span><span>🔴 ${tr('Гетто','Гетто')}</span></div><p class="map-note">${tr('*Суд позначено орієнтовно за описом: міст біля краю карти поруч із будинками. Перевір точну точку в грі перед публікацією. Межа гетто нанесена приблизно між Farm Shop та Clothing Store.','*Суд отмечен ориентировочно по описанию: мост у края карты рядом с домами. Проверь точку в игре перед публикацией. Граница гетто нанесена приблизительно между Farm Shop и Clothing Store.')} <a href="https://wiki.emergency-hamburg.com/locations" target="_blank" rel="noopener">Emergency Hamburg Wiki</a></p></section>`:'';$('rulesContent').innerHTML=zoneMap+s[2].map(ruleCard).join(''); $('pointNav').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jumpRule(b.dataset.jump)); $('backBtn').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);home()}; bindActions(); if(focusId){setTimeout(()=>jumpRule(focusId),100)}else window.scrollTo({top:0,behavior:'smooth'});}function jumpRule(id){ const el=$('r-'+id);if(!el)return; document.querySelectorAll('.point-link').forEach(b=>b.classList.toggle('active',b.dataset.jump===id)); document.querySelectorAll('.rule-card').forEach(e=>e.classList.remove('highlight')); el.classList.add('highlight');el.scrollIntoView({behavior:'smooth',block:'center'});}function showSaved(){mode='saved';$('allTab').classList.remove('active');$('savedTab').classList.add('active');home()}function showAll(){mode='all';$('savedTab').classList.remove('active');$('allTab').classList.add('active');home()}function fillFilter(){ const opts=['all','Warn','Попередження','Ban','Permanent Ban','Kick / Mute','Штраф','КПЗ']; $('filterMenu').innerHTML=opts.map(p=>`<button data-filter="${p}" class="${filter===p?'active':''}">${p==='all'?tr('Усі покарання','Все наказания'):esc(p)}</button>`).join(''); $('filterMenu').querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$('filterMenu').classList.remove('show');fillFilter();home()});}$('filterBtn').onclick=()=>$('filterMenu').classList.toggle('show');document.addEventListener('click',e=>{if(!e.target.closest('.filterbox'))$('filterMenu').classList.remove('show')});$('allTab').onclick=showAll;$('savedTab').onclick=showSaved;$('search').oninput=()=>{mode='all';home()};$('langSwitch').onclick=()=>{lang=lang==='uk'?'ru':'uk';updateLabels();fillFilter();if(active>=0)openSection(active);else home()};document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$('landing').classList.add('hidden');updateLabels();fillFilter();home();});$('snowToggle').onclick=()=>{const el=$('snow');el.classList.toggle('hidden');$('snowToggle').textContent=el.classList.contains('hidden')?'❄ OFF':'❄ ON'};function snowflakes(){for(let i=0;i<34;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(9+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*18)+'s';$('snow').appendChild(f)}}snowflakes();function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([] ,{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString(lang==='uk'?'uk-UA':'ru-RU')}clock();setInterval(clock,30000);function handleHash(){const m=location.hash.match(/^#r-(\d+\.\d+)$/);if(!m)return;const id=m[1];const si=S.findIndex(s=>s[2].some(r=>r.id===id));if(si>=0){$('landing').classList.add('hidden');openSection(si,id)}}fillFilter();updateLabels();home();handleHash();window.addEventListener('hashchange',handleHash);</script></body></html>
